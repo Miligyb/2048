@@ -1,0 +1,273 @@
+:root {
+    /* MD3 Color Palette - Deep Purple (Primary) */
+    --md-sys-color-primary: #6750A4;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #EADDFF;
+    --md-sys-color-on-primary-container: #21005D;
+    
+    --md-sys-color-surface: #FEF7FF;
+    --md-sys-color-on-surface: #1D1B20;
+    --md-sys-color-surface-variant: #E7E0EC;
+    
+    --md-sys-color-background: #F3EDF7;
+
+    /* Настройки игрового поля */
+    --board-size: 400px;
+    --cell-gap: 12px;
+    --cell-size: calc((var(--board-size) - var(--cell-gap) * 5) / 4);
+    --border-radius-l: 24px;
+    --border-radius-m: 16px;
+    --border-radius-pill: 100px;
+    
+    /* Анимации */
+    --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (max-width: 500px) {
+    :root {
+        --board-size: 90vw;
+        --cell-gap: 8px;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    user-select: none;
+}
+
+body {
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-surface);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    touch-action: none; /* Для правильной работы свайпов */
+}
+
+.app-container {
+    width: var(--board-size);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--md-sys-color-primary);
+    line-height: 1;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--md-sys-color-on-surface);
+    opacity: 0.8;
+}
+
+.scores-container {
+    display: flex;
+    gap: 12px;
+}
+
+.score-card {
+    background-color: var(--md-sys-color-surface-variant);
+    padding: 12px 20px;
+    border-radius: var(--border-radius-m);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+}
+
+.best-score-card {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.score-label {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+.score-value {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-filled {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--border-radius-pill);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+}
+
+.btn-filled:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.20);
+    filter: brightness(1.1);
+}
+
+.btn-filled:active {
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+}
+
+.btn-text {
+    background: transparent;
+    color: var(--md-sys-color-primary);
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--border-radius-pill);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-text:hover {
+    background-color: rgba(103, 80, 164, 0.08);
+}
+
+.game-board {
+    background-color: var(--md-sys-color-surface-variant);
+    width: var(--board-size);
+    height: var(--board-size);
+    border-radius: var(--border-radius-l);
+    position: relative;
+    padding: var(--cell-gap);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.grid-row {
+    display: flex;
+    margin-bottom: var(--cell-gap);
+}
+
+.grid-row:last-child {
+    margin-bottom: 0;
+}
+
+.grid-cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: var(--border-radius-m);
+    margin-right: var(--cell-gap);
+}
+
+.grid-row .grid-cell:last-child {
+    margin-right: 0;
+}
+
+#tile-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.tile {
+    position: absolute;
+    width: var(--cell-size);
+    height: var(--cell-size);
+    border-radius: var(--border-radius-m);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 32px;
+    transition: transform 0.15s var(--md-sys-motion-easing-emphasized);
+    animation: pop 0.2s var(--md-sys-motion-easing-emphasized);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.tile-merged {
+    animation: pop-merge 0.2s var(--md-sys-motion-easing-emphasized);
+}
+
+@keyframes pop-merge {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+    100% { transform: scale(1); }
+}
+
+/* Цвета плиток на основе тональной палитры M3 */
+.tile-2 { background-color: #EADDFF; color: #21005D; }
+.tile-4 { background-color: #D0BCFF; color: #21005D; }
+.tile-8 { background-color: #B69DF8; color: #21005D; }
+.tile-16 { background-color: #9A82DB; color: #FFFFFF; font-size: 28px; }
+.tile-32 { background-color: #7D66BF; color: #FFFFFF; font-size: 28px; }
+.tile-64 { background-color: var(--md-sys-color-primary); color: #FFFFFF; font-size: 28px; }
+.tile-128 { background-color: #553F91; color: #FFFFFF; font-size: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.15); }
+.tile-256 { background-color: #432C7A; color: #FFFFFF; font-size: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.15); }
+.tile-512 { background-color: #321A64; color: #FFFFFF; font-size: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+.tile-1024 { background-color: #21005D; color: #FFFFFF; font-size: 20px; box-shadow: 0 6px 10px rgba(0,0,0,0.25); }
+.tile-2048 { background-color: #1D0052; color: #FFD700; font-size: 20px; box-shadow: 0 8px 12px rgba(0,0,0,0.3); border: 2px solid #FFD700; }
+.tile-super { background-color: #000000; color: #FFD700; font-size: 18px;}
+
+/* Стили для Dialog (Модальное окно M3) */
+.m3-dialog {
+    border: none;
+    border-radius: 28px;
+    padding: 24px;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    box-shadow: 0 24px 38px rgba(0,0,0,0.14), 0 9px 46px rgba(0,0,0,0.12), 0 11px 15px rgba(0,0,0,0.2);
+    width: 320px;
+    max-width: 90vw;
+    margin: auto;
+}
+
+.m3-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+.m3-dialog h2 {
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: var(--md-sys-color-on-surface);
+}
+
+.m3-dialog p {
+    font-size: 16px;
+    margin-bottom: 24px;
+    color: var(--md-sys-color-on-surface);
+    opacity: 0.8;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2048 - Material Design 3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="title-container">
+                <h1>2048</h1>
+                <p class="subtitle">Собери плитку 2048!</p>
+            </div>
+            <div class="scores-container">
+                <div class="score-card">
+                    <span class="score-label">Счет</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="score-card best-score-card">
+                    <span class="score-label">Лучший</span>
+                    <span class="score-value" id="best-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="actions">
+            <button id="new-game-btn" class="btn-filled">Новая игра</button>
+        </div>
+
+        <div class="game-board" id="game-board">
+            <div id="tile-container"></div>
+        </div>
+    </div>
+
+    <dialog id="game-dialog" class="m3-dialog">
+        <h2 id="dialog-title">Игра окончена</h2>
+        <p id="dialog-message">Твой счет: <span id="dialog-score"></span></p>
+        <div class="dialog-actions">
+            <button id="dialog-secondary-btn" class="btn-text" style="display: none;">Закончить</button>
+            <button id="dialog-primary-btn" class="btn-filled">Попробовать снова</button>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
